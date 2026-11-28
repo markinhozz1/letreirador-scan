@@ -1,0 +1,326 @@
+import os
+import json
+import cv2
+import numpy as np
+from psd_tools import PSDImage
+
+folder = r'E:\Scan\Verdinha\Eunuco\107\psd_limpos'
+
+def to_js_unicode(s):
+    res = []
+    for c in s:
+        code = ord(c)
+        if code < 128:
+            if c == '"':
+                res.append('\\"')
+            elif c == '\\':
+                res.append('\\\\')
+            elif c == '\r':
+                res.append('\\r')
+            elif c == '\n':
+                res.append('\\n')
+            else:
+                res.append(c)
+        else:
+            res.append(f'\\u{code:04x}')
+    return "".join(res)
+
+def wrap_balloon_text(text, max_chars_middle=22):
+    words = text.strip().split()
+    if not words:
+        return ""
+    if len(words) <= 3 and len(text) < max_chars_middle:
+        return text
+
+    total_chars = sum(len(w) for w in words) + len(words) - 1
+    target_lines = max(2, round(total_chars / (max_chars_middle * 0.75)))
+    
+    coeffs = []
+    for i in range(target_lines):
+        y = -0.85 + (1.7 * (i + 0.5) / target_lines)
+        w_factor = max(0.45, (1.0 - y * y) ** 0.5)
+        coeffs.append(w_factor)
+    
+    from itertools import combinations
+    n_words = len(words)
+    best_lines = None
+    min_penalty = float('inf')
+
+    def evaluate(split_indices):
+        lines = []
+        last = 0
+        for idx in split_indices:
+            lines.append(" ".join(words[last:idx]))
+            last = idx
+        lines.append(" ".join(words[last:]))
+        
+        penalty = 0
+        max_len = max(len(l) for l in lines)
+        if max_len > max_chars_middle * 1.3:
+            penalty += 1000 * (max_len - max_chars_middle)
+            
+        for i, line in enumerate(lines):
+            expected_ratio = coeffs[i] / max(coeffs)
+            actual_ratio = len(line) / max(1, max_len)
+            diff = (actual_ratio - expected_ratio)
+            penalty += diff * diff * 50
+            if len(line.split()) == 1 and len(words) > 4:
+                penalty += 150
+            last_w = line.split()[-1].lower()
+            if last_w in ['o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'com', 'por', 'pra', 'pro', 'e', 'que', 'se']:
+                penalty += 40
+        return penalty, lines
+
+    if n_words - 1 >= target_lines - 1:
+        for cuts in combinations(range(1, n_words), target_lines - 1):
+            p, lines = evaluate(cuts)
+            if p < min_penalty:
+                min_penalty = p
+                best_lines = lines
+    
+    if not best_lines:
+        return text
+    return "\r".join(best_lines)
+
+def get_harmonic_text_and_size(text, bw, bh):
+    words = text.strip().split()
+    n_words = len(words)
+    
+    # Very short (e.g. "!!", "...", "Hic...", "Mestra...")
+    if n_words <= 2:
+        return text, min(48, max(42, int(bh * 0.12)))
+    
+    if n_words <= 4:
+        if bh >= 260 and bw >= 300 and n_words >= 3:
+            mid = n_words // 2
+            wrapped = " ".join(words[:mid]) + "\r" + " ".join(words[mid:])
+            return wrapped, min(44, max(38, int(bh * 0.11)))
+        else:
+            return text, min(44, max(38, int(bh * 0.12)))
+    
+    if n_words <= 9:
+        max_c = max(18, min(24, int(bw / 22)))
+        wrapped = wrap_balloon_text(text, max_chars_middle=max_c)
+        lines = wrapped.split('\r')
+        fsize = 37 if len(lines) <= 2 else 35
+        return wrapped, fsize
+    
+    max_c = max(20, min(28, int(bw / 20)))
+    wrapped = wrap_balloon_text(text, max_chars_middle=max_c)
+    lines = wrapped.split('\r')
+    fsize = 32 if len(lines) >= 4 else 34
+    return wrapped, fsize
+
+def analyze_psd(psd_name):
+    psd_path = os.path.join(folder, psd_name)
+    psd = PSDImage.open(psd_path)
+    
+    ed_layer = [l for l in psd if 'editado' in l.name.lower()][0]
+    orig_layer = [l for l in psd if 'original' in l.name.lower()][0]
+    
+    arr_ed = np.array(ed_layer.composite().convert('RGB'))
+    arr_orig = np.array(orig_layer.composite().convert('RGB'))
+    
+    diff = np.any(np.abs(arr_ed.astype(int) - arr_orig.astype(int)) > 15, axis=-1)
+    diff_dilated = cv2.dilate(diff.astype(np.uint8), np.ones((15, 15), np.uint8))
+    
+    gray_ed = cv2.cvtColor(arr_ed, cv2.COLOR_RGB2GRAY)
+    white_mask = (gray_ed > 220).astype(np.uint8)
+    
+    contours, _ = cv2.findContours(white_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    balloons = []
+    min_y = 1400 if psd_name == '01.psd' else 0
+    
+    for cnt in contours:
+        x, y, w, h = cv2.boundingRect(cnt)
+        area = cv2.contourArea(cnt)
+        if y < min_y:
+            continue
+        if w >= 70 and h >= 35 and area >= 3500 and w < 780:
+            reg_diff = diff_dilated[y:y+h, x:x+w]
+            diff_count = np.count_nonzero(reg_diff)
+            if diff_count > 80:
+                M = cv2.moments(cnt)
+                if M['m00'] != 0:
+                    cx = int(M['m10'] / M['m00'])
+                    cy = int(M['m01'] / M['m00'])
+                else:
+                    cx = x + w // 2
+                    cy = y + h // 2
+                balloons.append({
+                    'cx': cx,
+                    'cy': cy,
+                    'x': x,
+                    'y': y,
+                    'w': w,
+                    'h': h,
+                    'area': area,
+                    'diff': diff_count
+                })
+                
+    balloons.sort(key=lambda b: (round(b['cy'] / 120), b['cx']))
+    return balloons
+
+# Read all 115 texts
+with open(os.path.join(folder, 'Cap 107.txt'), 'r', encoding='utf-8-sig') as f:
+    text_content = f.read()
+
+paras = [p.strip().replace('\n', ' ') for p in text_content.split('\n\n') if p.strip()]
+print('Total speech paragraphs:', len(paras))
+
+# Read balloons per PSD
+pages = [f'{i:02d}.psd' for i in range(1, 13)]
+page_balloons = {}
+text_idx = 0
+
+plan = []
+for p_name in pages:
+    blist = analyze_psd(p_name)
+    n_b = len(blist)
+    p_texts = paras[text_idx : text_idx + n_b]
+    text_idx += n_b
+    
+    items = []
+    for b, t in zip(blist, p_texts):
+        w_text, fsize = get_harmonic_text_and_size(t, b['w'], b['h'])
+        
+        # Check font: scream or thought or normal
+        is_scream = ('!' in t and len(t) < 30 and t.isupper()) or ('UAAAAAH' in t.upper())
+        is_thought = ('…' in t or '...' in t) and (any(w in t.lower() for w in ['achei', 'sabia', 'meus sentimentos', 'será', 'parecia', 'talvez', 'hic', 'sobin leu', 'diário']))
+        
+        if is_scream:
+            font = 'CCJimLee-BoldItalic'
+            fsize = min(50, fsize + 6)
+        elif is_thought:
+            font = 'Bang-Zoom!-Italic'
+        else:
+            font = 'Bang-Zoom!-Regular'
+            
+        items.append({
+            'raw_text': t,
+            'wrapped': w_text,
+            'font': font,
+            'size_px': fsize,
+            'cx': b['cx'],
+            'cy': b['cy'],
+            'bw': b['w'],
+            'bh': b['h']
+        })
+    
+    plan.append({
+        'file': p_name,
+        'path': os.path.join(folder, p_name),
+        'items': items
+    })
+    print(f'Prepared {p_name}: {len(items)} items')
+
+# Write complete JSX
+jsx_code = """#target photoshop
+
+app.preferences.rulerUnits = Units.PIXELS;
+app.preferences.typeUnits = TypeUnits.PIXELS;
+
+function setupLayers(doc) {
+    // Hide or reorder Original layer so Editado is visible
+    for (var i = 0; i < doc.artLayers.length; i++) {
+        var l = doc.artLayers[i];
+        if (l.name.indexOf("Original") !== -1) {
+            l.visible = false;
+        }
+        if (l.name.indexOf("Editado") !== -1) {
+            l.visible = true;
+        }
+    }
+    
+    // Remove existing text layers from previous runs
+    for (var j = doc.artLayers.length - 1; j >= 0; j--) {
+        if (doc.artLayers[j].kind == LayerKind.TEXT) {
+            doc.artLayers[j].remove();
+        }
+    }
+}
+
+function addParagraphTextToDoc(doc, textContent, fontName, fontSizePx, cx, cy, bw, bh) {
+    var textLayer = doc.artLayers.add();
+    textLayer.kind = LayerKind.TEXT;
+    var ti = textLayer.textItem;
+    
+    // Set to PARAGRAPH TEXT (Bounding Box / Area Text)
+    ti.kind = TextType.PARAGRAPHTEXT;
+    
+    var lines = textContent.split("\\r");
+    var lineCount = lines.length;
+    var lineHeight = fontSizePx * 1.18;
+    var textBlockHeight = ((lineCount - 1) * lineHeight) + fontSizePx;
+    
+    var boxW = Math.round(bw * 0.76);
+    var boxH = Math.round(Math.max(bh * 0.70, textBlockHeight + fontSizePx * 2));
+    
+    var left = Math.round(cx - (boxW / 2));
+    var top = Math.round(cy - (textBlockHeight / 2) + (fontSizePx * 0.20));
+    
+    ti.position = [new UnitValue(left, "px"), new UnitValue(top, "px")];
+    ti.width = new UnitValue(boxW, "px");
+    ti.height = new UnitValue(boxH, "px");
+    
+    ti.contents = textContent;
+    try {
+        ti.font = fontName;
+    } catch(e) {}
+    
+    ti.size = new UnitValue(fontSizePx, "px");
+    ti.justification = Justification.CENTER;
+    
+    var textColor = new SolidColor();
+    textColor.rgb.red = 0;
+    textColor.rgb.green = 0;
+    textColor.rgb.blue = 0;
+    ti.color = textColor;
+    
+    var shortName = textContent.replace(/\\r/g, " ");
+    if (shortName.length > 40) shortName = shortName.substring(0, 40) + "...";
+    textLayer.name = shortName;
+    return textLayer;
+}
+
+"""
+
+for p in plan:
+    psd_path_escaped = p['path'].replace('\\', '/')
+    jsx_code += f"""
+// Process {p['file']}
+(function() {{
+    var fileRef = new File("{psd_path_escaped}");
+    var doc;
+    for (var i = 0; i < app.documents.length; i++) {{
+        if (app.documents[i].fullName.fsName == fileRef.fsName) {{
+            doc = app.documents[i];
+            app.activeDocument = doc;
+            break;
+        }}
+    }}
+    if (!doc) {{
+        doc = app.open(fileRef);
+    }}
+    
+    setupLayers(doc);
+    
+"""
+    for item in p['items']:
+        txt_escaped = to_js_unicode(item['wrapped'])
+        jsx_code += f'    addParagraphTextToDoc(doc, "{txt_escaped}", "{item["font"]}", {item["size_px"]}, {item["cx"]}, {item["cy"]}, {item["bw"]}, {item["bh"]});\n'
+    
+    jsx_code += """
+    doc.save();
+})();
+"""
+
+jsx_code += """
+alert("Capítulo 107 completo letreirado com sucesso nas 12 páginas! Camadas organizadas e caixas de texto ajustadas.");
+"""
+
+out_path = os.path.join(folder, 'letreirar_107.jsx')
+with open(out_path, 'w', encoding='utf-8') as f:
+    f.write(jsx_code)
+
+print(f"Generated letreirar_107.jsx successfully with {len(paras)} texts across 12 pages!")

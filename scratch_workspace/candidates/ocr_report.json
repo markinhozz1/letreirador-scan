@@ -1,0 +1,1239 @@
+{
+  "1": [
+    {
+      "id": 1,
+      "file": "p01_b01.png",
+      "box": [
+        2158,
+        2310,
+        109,
+        506,
+        397,
+        152
+      ],
+      "ocr": "[A DUNGEON HAS BEEN DISCOVERED]"
+    },
+    {
+      "id": 2,
+      "file": "p01_b02.png",
+      "box": [
+        2467,
+        2605,
+        329,
+        686,
+        357,
+        138
+      ],
+      "ocr": "[A DUNGEON HAS BEEN DISCOVERED]"
+    },
+    {
+      "id": 3,
+      "file": "p01_b03.png",
+      "box": [
+        2782,
+        2904,
+        150,
+        459,
+        309,
+        122
+      ],
+      "ocr": "[A DUNGEON HAS BEEN DISCOVERED]"
+    },
+    {
+      "id": 4,
+      "file": "p01_b04.png",
+      "box": [
+        5172,
+        5404,
+        69,
+        610,
+        541,
+        232
+      ],
+      "ocr": "AFTER THE BLOOd MASS EXPLODED AND ITS FRAGMENTS RAINED DOWN INSIDE MY TERRITORY,"
+    },
+    {
+      "id": 5,
+      "file": "p01_b05.png",
+      "box": [
+        7122,
+        7298,
+        251,
+        708,
+        457,
+        176
+      ],
+      "ocr": "NEW DUNGEONS HAVE BEEN POPPING UP All OVER THE PLACE"
+    },
+    {
+      "id": 6,
+      "file": "p01_b06.png",
+      "box": [
+        9295,
+        9403,
+        209,
+        589,
+        380,
+        108
+      ],
+      "ocr": "SHOW DUNGEON INFORMATION:"
+    },
+    {
+      "id": 7,
+      "file": "p01_b07.png",
+      "box": [
+        10369,
+        10612,
+        226,
+        773,
+        547,
+        243
+      ],
+      "ocr": "TY OF MTDUNc C-RANK DUNGEOAL"
+    },
+    {
+      "id": 8,
+      "file": "p01_b08.png",
+      "box": [
+        10467,
+        10733,
+        140,
+        774,
+        634,
+        266
+      ],
+      "ocr": "IMI OF Awa DUNGEOA CITY MIDDLE-TIEN"
+    },
+    {
+      "id": 9,
+      "file": "p01_b09.png",
+      "box": [
+        10620,
+        10730,
+        278,
+        369,
+        91,
+        110
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 10,
+      "file": "p01_b10.png",
+      "box": [
+        10678,
+        10802,
+        422,
+        606,
+        184,
+        124
+      ],
+      "ocr": "KRES"
+    },
+    {
+      "id": 11,
+      "file": "p01_b11.png",
+      "box": [
+        11305,
+        11475,
+        370,
+        704,
+        334,
+        170
+      ],
+      "ocr": ".CiTY OF MiDDle-TIER VAMPIRES?"
+    },
+    {
+      "id": 12,
+      "file": "p01_b12.png",
+      "box": [
+        12209,
+        12342,
+        137,
+        374,
+        237,
+        133
+      ],
+      "ocr": "A C-RANK DUNGEON;,"
+    },
+    {
+      "id": 13,
+      "file": "p01_b13.png",
+      "box": [
+        13470,
+        13730,
+        268,
+        712,
+        444,
+        260
+      ],
+      "ocr": "JUDGING BY THE NAME; IT LOOKS LIKE A DUNGEON POPULATED BY MIDDLE-TIER VAMPIRES_"
+    }
+  ],
+  "2": [
+    {
+      "id": 1,
+      "file": "p02_b01.png",
+      "box": [
+        112,
+        289,
+        38,
+        520,
+        482,
+        177
+      ],
+      "ocr": "BUT WhiLE I HAVE NO IDEA WHAT'S GOING ON HERE"
+    },
+    {
+      "id": 2,
+      "file": "p02_b02.png",
+      "box": [
+        1888,
+        2084,
+        190,
+        608,
+        418,
+        196
+      ],
+      "ocr": "THIS MIGHT NOT BE AS BAD AS I THOUGHT_?"
+    },
+    {
+      "id": 3,
+      "file": "p02_b03.png",
+      "box": [
+        4042,
+        4218,
+        144,
+        676,
+        532,
+        176
+      ],
+      "ocr": "MIDDLe-TIER VAMPIRES ARE TYPICALLY MONSTERS ABOvE LEVEL 30."
+    },
+    {
+      "id": 4,
+      "file": "p02_b04.png",
+      "box": [
+        4851,
+        5083,
+        88,
+        576,
+        488,
+        232
+      ],
+      "ocr": "NaTURAllY, THEIR HIGH LEVELS MEAN GENEROUS AMOUNTS OF EXP AND SETTLEMENT FUNDS,"
+    },
+    {
+      "id": 5,
+      "file": "p02_b05.png",
+      "box": [
+        7002,
+        7286,
+        208,
+        684,
+        476,
+        284
+      ],
+      "ocr": "AND IN MY EXPERIENCE, CLEARING NEW DUNGEONS YIELDS A GENEROUS AMOUNT OF CRYSTALS."
+    },
+    {
+      "id": 6,
+      "file": "p02_b06.png",
+      "box": [
+        7913,
+        8130,
+        139,
+        637,
+        498,
+        217
+      ],
+      "ocr": "THEY WERE A THREAT AT FIRST, WHEN WE DIDN'T KNOW HOW TO DEAL WITH VAMPIRES,"
+    },
+    {
+      "id": 7,
+      "file": "p02_b07.png",
+      "box": [
+        9452,
+        9685,
+        303,
+        714,
+        411,
+        233
+      ],
+      "ocr": "BUT NOW THAT All THOSE Battles HAVE MADE US USED TO KILLING THEM;"
+    },
+    {
+      "id": 8,
+      "file": "p02_b08.png",
+      "box": [
+        10240,
+        10383,
+        189,
+        606,
+        417,
+        143
+      ],
+      "ocr": "A DUNGEON Full OF VAMPIRES"
+    },
+    {
+      "id": 9,
+      "file": "p02_b09.png",
+      "box": [
+        11829,
+        11987,
+        188,
+        633,
+        445,
+        158
+      ],
+      "ocr": "IS PRACTICAllY A BLESSINGL"
+    },
+    {
+      "id": 10,
+      "file": "p02_b10.png",
+      "box": [
+        13585,
+        13656,
+        263,
+        565,
+        302,
+        71
+      ],
+      "ocr": "EVERYONE,"
+    },
+    {
+      "id": 11,
+      "file": "p02_b11.png",
+      "box": [
+        14507,
+        14720,
+        198,
+        586,
+        388,
+        213
+      ],
+      "ocr": "THERE'S SOMETHING ID Like TO ASk OF YOU:"
+    }
+  ],
+  "3": [
+    {
+      "id": 1,
+      "file": "p03_b01.png",
+      "box": [
+        1273,
+        1439,
+        80,
+        694,
+        614,
+        166
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 2,
+      "file": "p03_b02.png",
+      "box": [
+        1310,
+        1614,
+        166,
+        603,
+        437,
+        304
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 3,
+      "file": "p03_b03.png",
+      "box": [
+        1368,
+        1570,
+        623,
+        726,
+        103,
+        202
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 4,
+      "file": "p03_b04.png",
+      "box": [
+        1493,
+        1693,
+        80,
+        680,
+        600,
+        200
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 5,
+      "file": "p03_b05.png",
+      "box": [
+        3381,
+        3477,
+        171,
+        632,
+        461,
+        96
+      ],
+      "ocr": "CREATE WATER"
+    },
+    {
+      "id": 6,
+      "file": "p03_b06.png",
+      "box": [
+        7001,
+        7123,
+        367,
+        436,
+        69,
+        122
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 7,
+      "file": "p03_b07.png",
+      "box": [
+        7798,
+        7894,
+        185,
+        586,
+        401,
+        96
+      ],
+      "ocr": "WATER BOMB:"
+    }
+  ],
+  "4": [
+    {
+      "id": 1,
+      "file": "p04_b01.png",
+      "box": [
+        102,
+        225,
+        143,
+        438,
+        295,
+        123
+      ],
+      "ocr": "CaNach,H"
+    },
+    {
+      "id": 2,
+      "file": "p04_b02.png",
+      "box": [
+        1723,
+        1842,
+        408,
+        667,
+        259,
+        119
+      ],
+      "ocr": "Upech"
+    },
+    {
+      "id": 3,
+      "file": "p04_b03.png",
+      "box": [
+        5092,
+        5401,
+        311,
+        764,
+        453,
+        309
+      ],
+      "ocr": ""
+    },
+    {
+      "id": 4,
+      "file": "p04_b04.png",
+      "box": [
+        5753,
+        5955,
+        52,
+        534,
+        482,
+        202
+      ],
+      "ocr": "GET Up. YOU VAMPIRES DON'T DiE FROM SOMETHING LikE ThIS."
+    },
+    {
+      "id": 5,
+      "file": "p04_b05.png",
+      "box": [
+        7196,
+        7358,
+        288,
+        667,
+        379,
+        162
+      ],
+      "ocr": "NOT With THAT REGENERATION OF YOURS."
+    },
+    {
+      "id": 6,
+      "file": "p04_b06.png",
+      "box": [
+        8040,
+        8265,
+        111,
+        498,
+        387,
+        225
+      ],
+      "ocr": "IT WOULDN'T DO TO DIE So EASILY FROM JUST THIS."
+    },
+    {
+      "id": 7,
+      "file": "p04_b07.png",
+      "box": [
+        12720,
+        12846,
+        257,
+        539,
+        282,
+        126
+      ],
+      "ocr": "THE REAL THING.:"
+    }
+  ],
+  "5": [
+    {
+      "id": 1,
+      "file": "p05_b01.png",
+      "box": [
+        146,
+        232,
+        192,
+        582,
+        390,
+        86
+      ],
+      "ocr": "A-AAAHH..!"
+    },
+    {
+      "id": 2,
+      "file": "p05_b02.png",
+      "box": [
+        2848,
+        3024,
+        259,
+        579,
+        320,
+        176
+      ],
+      "ocr": "STARTS NOW:"
+    },
+    {
+      "id": 3,
+      "file": "p05_b03.png",
+      "box": [
+        4270,
+        4397,
+        244,
+        568,
+        324,
+        127
+      ],
+      "ocr": "Kipoom:"
+    },
+    {
+      "id": 4,
+      "file": "p05_b04.png",
+      "box": [
+        12061,
+        12249,
+        132,
+        680,
+        548,
+        188
+      ],
+      "ocr": "NNNQcI"
+    }
+  ],
+  "6": [
+    {
+      "id": 1,
+      "file": "p06_b01.png",
+      "box": [
+        119,
+        205,
+        96,
+        363,
+        267,
+        86
+      ],
+      "ocr": "UpgH:"
+    },
+    {
+      "id": 2,
+      "file": "p06_b02.png",
+      "box": [
+        832,
+        898,
+        350,
+        433,
+        83,
+        66
+      ],
+      "ocr": "Uh"
+    },
+    {
+      "id": 3,
+      "file": "p06_b03.png",
+      "box": [
+        3612,
+        3681,
+        431,
+        693,
+        262,
+        69
+      ],
+      "ocr": "JUNHYFOK__"
+    },
+    {
+      "id": 4,
+      "file": "p06_b04.png",
+      "box": [
+        4344,
+        4539,
+        124,
+        671,
+        547,
+        195
+      ],
+      "ocr": "HE'S FAR CRUELER THAN HE NEEDS TO BE WHEN HE FIGHTS VAMPIRES."
+    },
+    {
+      "id": 5,
+      "file": "p06_b05.png",
+      "box": [
+        6329,
+        6484,
+        230,
+        564,
+        334,
+        155
+      ],
+      "ocr": "hE SAID HE WAS OKAY_"
+    },
+    {
+      "id": 6,
+      "file": "p06_b06.png",
+      "box": [
+        7342,
+        7550,
+        201,
+        586,
+        385,
+        208
+      ],
+      "ocr": "BUt he STILL HASN'T GOTTEN OVER WHAT HAPPENED THAT DAY:"
+    },
+    {
+      "id": 7,
+      "file": "p06_b07.png",
+      "box": [
+        9779,
+        9859,
+        232,
+        425,
+        193,
+        80
+      ],
+      "ocr": "LeT'S"
+    },
+    {
+      "id": 8,
+      "file": "p06_b08.png",
+      "box": [
+        9780,
+        9858,
+        428,
+        574,
+        146,
+        78
+      ],
+      "ocr": "G0."
+    }
+  ],
+  "7": [
+    {
+      "id": 1,
+      "file": "p07_b01.png",
+      "box": [
+        2137,
+        2299,
+        267,
+        522,
+        255,
+        162
+      ],
+      "ocr": "WERE HERE;"
+    },
+    {
+      "id": 2,
+      "file": "p07_b02.png",
+      "box": [
+        2972,
+        3140,
+        118,
+        463,
+        345,
+        168
+      ],
+      "ocr": "S0 ThIs IS THE BOSS ROOM _"
+    },
+    {
+      "id": 3,
+      "file": "p07_b03.png",
+      "box": [
+        11534,
+        11673,
+        252,
+        552,
+        300,
+        139
+      ],
+      "ocr": "HAh_t"
+    }
+  ],
+  "8": [
+    {
+      "id": 1,
+      "file": "p08_b01.png",
+      "box": [
+        129,
+        252,
+        112,
+        444,
+        332,
+        123
+      ],
+      "ocr": "NO WAY._.! TH-THAT'S.!"
+    },
+    {
+      "id": 2,
+      "file": "p08_b02.png",
+      "box": [
+        4143,
+        4274,
+        132,
+        461,
+        329,
+        131
+      ],
+      "ocr": "It's THE ONE THAT Killed AHYOUNG._"
+    },
+    {
+      "id": 3,
+      "file": "p08_b03.png",
+      "box": [
+        6233,
+        6315,
+        301,
+        455,
+        154,
+        82
+      ],
+      "ocr": "AND"
+    },
+    {
+      "id": 4,
+      "file": "p08_b04.png",
+      "box": [
+        6233,
+        6316,
+        457,
+        706,
+        249,
+        83
+      ],
+      "ocr": "JITAE;:."
+    },
+    {
+      "id": 5,
+      "file": "p08_b05.png",
+      "box": [
+        7051,
+        7185,
+        204,
+        647,
+        443,
+        134
+      ],
+      "ocr": "THAT HiGH-TIER VAMPIRE:..!"
+    },
+    {
+      "id": 6,
+      "file": "p08_b06.png",
+      "box": [
+        10071,
+        10271,
+        75,
+        454,
+        379,
+        200
+      ],
+      "ocr": "WE DEFIniTELy KillED It BACK THEN: HOW Is It HERE:.:?"
+    },
+    {
+      "id": 7,
+      "file": "p08_b07.png",
+      "box": [
+        11144,
+        11307,
+        338,
+        669,
+        331,
+        163
+      ],
+      "ocr": "It PROBABLY JUST LOOKS THE SAME;"
+    },
+    {
+      "id": 8,
+      "file": "p08_b08.png",
+      "box": [
+        11945,
+        12126,
+        77,
+        457,
+        380,
+        181
+      ],
+      "ocr": "WELL; EVEN IF it REALLY Did COME BACK TO LiFE, It DOESNT MATTER;"
+    }
+  ],
+  "9": [
+    {
+      "id": 1,
+      "file": "p09_b01.png",
+      "box": [
+        98,
+        257,
+        227,
+        539,
+        312,
+        159
+      ],
+      "ocr": "AS MANY TIMES As IT TAKES."
+    },
+    {
+      "id": 2,
+      "file": "p09_b02.png",
+      "box": [
+        2402,
+        2614,
+        115,
+        680,
+        565,
+        212
+      ],
+      "ocr": "Ill JUST KEEP Killing it AGAin AND AGAiNI"
+    }
+  ],
+  "10": [
+    {
+      "id": 1,
+      "file": "p10_b01.png",
+      "box": [
+        5387,
+        5474,
+        179,
+        627,
+        448,
+        87
+      ],
+      "ocr": "CONTROL WATERL"
+    }
+  ],
+  "11": [
+    {
+      "id": 1,
+      "file": "p11_b01.png",
+      "box": [
+        4695,
+        4800,
+        178,
+        635,
+        457,
+        105
+      ],
+      "ocr": "WATER BOMB:"
+    }
+  ],
+  "12": [
+    {
+      "id": 1,
+      "file": "p12_b01.png",
+      "box": [
+        2960,
+        3126,
+        165,
+        626,
+        461,
+        166
+      ],
+      "ocr": "[YOU HAVE CLEARED THE DUNGEON:]"
+    },
+    {
+      "id": 2,
+      "file": "p12_b02.png",
+      "box": [
+        3722,
+        3798,
+        0,
+        328,
+        328,
+        76
+      ],
+      "ocr": "ASURASCANSCOM"
+    },
+    {
+      "id": 3,
+      "file": "p12_b03.png",
+      "box": [
+        5301,
+        5458,
+        248,
+        576,
+        328,
+        157
+      ],
+      "ocr": "I won. All BY MYSFLE."
+    },
+    {
+      "id": 4,
+      "file": "p12_b04.png",
+      "box": [
+        7264,
+        7356,
+        303,
+        666,
+        363,
+        92
+      ],
+      "ocr": "SO EASILY_"
+    },
+    {
+      "id": 5,
+      "file": "p12_b05.png",
+      "box": [
+        8197,
+        8349,
+        86,
+        382,
+        296,
+        152
+      ],
+      "ocr": "BACK THEN, I COULDN'T HAVE DONE IT ALONE;"
+    },
+    {
+      "id": 6,
+      "file": "p12_b06.png",
+      "box": [
+        9598,
+        9814,
+        274,
+        743,
+        469,
+        216
+      ],
+      "ocr": "EVEN WITH EVERYONE WORKING TOGETHER; WE BARELY MANAGED TO TAKE IT DOWN,"
+    },
+    {
+      "id": 7,
+      "file": "p12_b07.png",
+      "box": [
+        10413,
+        10585,
+        265,
+        576,
+        311,
+        172
+      ],
+      "ocr": "COMPARED TO THAT high-Tier VAMPIRE,"
+    },
+    {
+      "id": 8,
+      "file": "p12_b08.png",
+      "box": [
+        12260,
+        12441,
+        226,
+        338,
+        112,
+        181
+      ],
+      "ocr": "I SO"
+    },
+    {
+      "id": 9,
+      "file": "p12_b09.png",
+      "box": [
+        12258,
+        12448,
+        340,
+        559,
+        219,
+        190
+      ],
+      "ocr": "WAS WEAK;"
+    },
+    {
+      "id": 10,
+      "file": "p12_b10.png",
+      "box": [
+        13194,
+        13403,
+        203,
+        574,
+        371,
+        209
+      ],
+      "ocr": "AND THE PRICE OF THAT WEAKNESS"
+    },
+    {
+      "id": 11,
+      "file": "p12_b11.png",
+      "box": [
+        14671,
+        14885,
+        181,
+        583,
+        402,
+        214
+      ],
+      "ocr": "WAS WATCHING SHIN AHYOUNG AND KIM JITAE DIE RIGHT BEFORE MY EYFS."
+    }
+  ],
+  "13": [
+    {
+      "id": 1,
+      "file": "p13_b01.png",
+      "box": [
+        531,
+        835,
+        75,
+        595,
+        520,
+        304
+      ],
+      "ocr": "IM AWARE THE POWER I HAVE NOW COMES FROM THE ABILITY OF THE MAN WHO GRANTED ME STAR POWER BefORE I ENTERED THE DUNGEOn_"
+    },
+    {
+      "id": 2,
+      "file": "p13_b02.png",
+      "box": [
+        1748,
+        1829,
+        373,
+        729,
+        356,
+        81
+      ],
+      "ocr": "MR. JAEHYUN,"
+    },
+    {
+      "id": 3,
+      "file": "p13_b03.png",
+      "box": [
+        2493,
+        2662,
+        199,
+        610,
+        411,
+        169
+      ],
+      "ocr": "BUt THERE WAS One THOUGHT i JUST COULDN'T SHAKE"
+    },
+    {
+      "id": 4,
+      "file": "p13_b04.png",
+      "box": [
+        4074,
+        4295,
+        281,
+        716,
+        435,
+        221
+      ],
+      "ocr": "EVEN KNOWING THAT THIS POWER HAD NOTHING TO DO WITH MY OWN EFFORTS,"
+    },
+    {
+      "id": 5,
+      "file": "p13_b05.png",
+      "box": [
+        5015,
+        5245,
+        178,
+        670,
+        492,
+        230
+      ],
+      "ocr": "I KEPT WONDERING WHETHER THINGS MIGHT HAVE BEEN DIFFERENT IF ID TRIED HARDER"
+    },
+    {
+      "id": 6,
+      "file": "p13_b06.png",
+      "box": [
+        6120,
+        6244,
+        523,
+        724,
+        201,
+        124
+      ],
+      "ocr": "~A"
+    },
+    {
+      "id": 7,
+      "file": "p13_b07.png",
+      "box": [
+        7093,
+        7235,
+        223,
+        573,
+        350,
+        142
+      ],
+      "ocr": "I NEED TO GET STRONGER"
+    },
+    {
+      "id": 8,
+      "file": "p13_b08.png",
+      "box": [
+        8652,
+        8811,
+        74,
+        489,
+        415,
+        159
+      ],
+      "ocr": "UM_ JUNHYEOK: WHAT'S THE PLAN FROM HERE:::?"
+    },
+    {
+      "id": 9,
+      "file": "p13_b09.png",
+      "box": [
+        9780,
+        9914,
+        147,
+        392,
+        245,
+        134
+      ],
+      "ocr": "DID YOU KNOW?"
+    },
+    {
+      "id": 10,
+      "file": "p13_b10.png",
+      "box": [
+        11183,
+        11410,
+        241,
+        729,
+        488,
+        227
+      ],
+      "ocr": "DUNGEONS ALWAYS HAVE THE SAME LAYOUT AND THE SAME BoSS MONSTER EvERY TimE;"
+    },
+    {
+      "id": 11,
+      "file": "p13_b11.png",
+      "box": [
+        12200,
+        12375,
+        132,
+        652,
+        520,
+        175
+      ],
+      "ocr": "I LEARNED THAT While CLEARING THE LIZARDMAN DUNGEON WitH AHYOUNG AND JITAE:"
+    },
+    {
+      "id": 12,
+      "file": "p13_b12.png",
+      "box": [
+        13704,
+        13833,
+        108,
+        440,
+        332,
+        129
+      ],
+      "ocr": "DOES THAT MEAN _"
+    }
+  ],
+  "14": [
+    {
+      "id": 1,
+      "file": "p14_b01.png",
+      "box": [
+        101,
+        243,
+        262,
+        539,
+        277,
+        142
+      ],
+      "ocr": "YEAK:"
+    },
+    {
+      "id": 2,
+      "file": "p14_b02.png",
+      "box": [
+        1963,
+        2196,
+        199,
+        645,
+        446,
+        233
+      ],
+      "ocr": "WEVE STIU GOT NINE MORE KUNS UEFT"
+    },
+    {
+      "id": 3,
+      "file": "p14_b03.png",
+      "box": [
+        3056,
+        3170,
+        223,
+        598,
+        375,
+        114
+      ],
+      "ocr": "THI TUME"
+    },
+    {
+      "id": 4,
+      "file": "p14_b04.png",
+      "box": [
+        4538,
+        4614,
+        98,
+        439,
+        341,
+        76
+      ],
+      "ocr": "ASURASCANSCOM"
+    },
+    {
+      "id": 5,
+      "file": "p14_b05.png",
+      "box": [
+        5079,
+        5273,
+        178,
+        627,
+        449,
+        194
+      ],
+      "ocr": "IT WONT GET T0 DIE So EKILY"
+    }
+  ]
+}
